@@ -49,7 +49,7 @@ class ProjectController extends Controller
     }
     public function show(Request $request, Project $project)
     {
-        $this->authOwner($project);
+        // $this->authOwner($project);
 
         $query = $project->tasks()->with('comments.user')->latest();
 

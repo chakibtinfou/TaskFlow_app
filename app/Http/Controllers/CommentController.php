@@ -10,9 +10,9 @@ use Illuminate\Auth\Events\Validated;
 class CommentController extends Controller
 {
     public function store(Request $req, Task $task){
-        if($task->project->user_id !== auth()->id()){
-            abort(403);
-        }
+        // if($task->project->user_id !== auth()->id()){
+            // abort(403);
+        // }
         $validated=$req->validate([
             'body'=>['required','string','max:200'],
         ]);

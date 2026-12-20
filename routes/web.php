@@ -9,11 +9,13 @@ use App\Http\Controllers\CommentController;
 use App\Models\Task;
 
 Route::get('/', function () {
-    return view('welcome');
+    return auth()->check()
+        ? redirect()->route('dashboard')
+        : view('welcome');
 });
 
 Route::get('/dashboard', function () {
-    $user_id=auth()->id();
+    $userId=auth()->id();
     $projectsCount=Project::where('user_id',$userId)->count();
     $tasksQuery=Task::whereHas('project',function ($query) use ($userId){
         $query->where('user_id',$userId);
@@ -29,11 +31,11 @@ Route::get('/dashboard', function () {
     ->whereDate('due_date','<',now()->toDateString())
     ->count();
 
-    $recent=(clone $tasksQuery)->with('project')->lastest()->take(5)->get();
+    $recentTasks=(clone $tasksQuery)->with('project')->latest()->take(5)->get();
 
     return view('dashboard',compact(
-        
-        'projectsCount','totalTasks','todoCount','inProgressCount','doneCount','overdueCount','recent'
+
+        'projectsCount','totalTasks','todoCount','inProgressCount','doneCount','overdueCount','recentTasks'
 
     ));})->middleware(['auth', 'verified'])->name('dashboard');
 
