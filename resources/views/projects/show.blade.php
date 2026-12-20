@@ -53,8 +53,36 @@
         <button type="submit">add task</button>
     </form>
 
+
+        <form method="GET" action="{{ route('projects.show', $project) }}" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <input
+            type="text"
+            name="search"
+            value="{{ request('search') }}"
+            placeholder="search in task title.."
+            style="flex:1; min-width:180px; padding:7px;"
+        >
+
+        <select name="status" style="padding:7px;">
+            <option value="">all status</option>
+            <option value="todo" @selected(request('status') === 'todo')>To Do</option>
+            <option value="in_progress" @selected(request('status') === 'in_progress')>In Progress</option>
+            <option value="done" @selected(request('status') === 'done')>Done</option>
+        </select>
+
+        <select name="priority" style="padding:7px;">
+            <option value="">all priority</option>
+            <option value="low" @selected(request('priority') === 'low')>Low</option>
+            <option value="medium" @selected(request('priority') === 'medium')>Medium</option>
+            <option value="high" @selected(request('priority') === 'high')>High</option>
+        </select>
+
+        <button type="submit" style="padding:7px 12px;">submit</button>
+        <a href="{{ route('projects.show', $project) }}" style="padding:7px 10px;">reset</a>
+    </form>
+
     {{-- task section --}}
-    @forelse ($project->tasks as $task)
+    @forelse ($tasks as $task)
         <div style="border:1px solid #e5e7eb; border-radius:6px; padding:12px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
             <div>
                 <strong>{{ $task->title }}</strong>
@@ -84,6 +112,33 @@
                 </form>
             </div>
         </div>
+        <div style="margin-top:10px; padding-top:10px; border-top:1px dashed #d1d5db; width:100%;">
+        <div style="font-size:13px; font-weight:bold; margin-bottom:6px;">
+         comments({{ $task->comments->count() }})
+        </div>
+
+    @foreach ($task->comments as $comment)
+        <div style="display:flex; justify-content:space-between; align-items:start; gap:8px; background:#f9fafb; padding:6px 10px; border-radius:4px; margin-bottom:6px;">
+            <div style="font-size:13px;">
+                <strong>{{ $comment->user->name }}:</strong>
+                <span>{{ $comment->body }}</span>
+            </div>
+
+                <form method="POST" action="{{ route('comments.destroy', $comment) }}">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" style="font-size:12px;">delete</button>
+                </form>
+            </div>
+            @endforeach
+
+            <form method="POST" action="{{ route('comments.store', $task) }}" style="display:flex; gap:6px; margin-top:6px;">
+            @csrf
+            <input type="text" name="body" placeholder="write a comment" required style="flex:1; padding:6px;">
+            <button type="submit" style="padding:6px 10px;">send</button>
+            </form>
+        </div>
+
     @empty
         <p style="color:#6b7280;">no tasks right now</p>
     @endforelse

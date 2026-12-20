@@ -30,7 +30,7 @@ class TaskController extends Controller
             ...$validated,
             'status'=>'todo'
         ]);
-        return back()->with('success','success');
+        return back()->with('success','task add success');
     }
 
     public function updateStatus(Request $req,Task $task){
@@ -42,7 +42,7 @@ class TaskController extends Controller
             'status'=>$validated['status'],
         ]);
 
-        return back()->with('success','success');
+        return back()->with('success','task status update success');
     }
 
     public function update(Request $req,Task $task){
@@ -60,6 +60,6 @@ class TaskController extends Controller
     public function delete(Task $task){
         $this->authTask($task);
         $task->delete();
-        return back()->with('delete success','delete success');
+        return back()->with('delete success','task delete success');
     }
 }

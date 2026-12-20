@@ -36,7 +36,7 @@ class ProjectController extends Controller
             'description'=>['nullable','string'],
         ]);
         auth()->user()->projects()->create($validated);
-        return redirect()->route('projects.index')->with('success','success');
+        return redirect()->route('projects.index')->with('success','project add success');
     }
 
     /**
@@ -47,11 +47,29 @@ class ProjectController extends Controller
             abort(403);
         };
     }
-    public function show(Project $project)
+    public function show(Request $request, Project $project)
     {
         $this->authOwner($project);
-        return view('projects.show',compact('project'));
-    }
+
+        $query = $project->tasks()->with('comments.user')->latest();
+
+        if ($request->filled('status')) {
+                $query->where('status', $request->status);
+            }
+
+        if ($request->filled('priority')) {
+                $query->where('priority', $request->priority);
+            }
+
+        if ($request->filled('search')) {
+                $query->where('title', 'like', '%' . $request->search . '%');
+            }
+
+        $tasks = $query->get();
+
+        return view('projects.show', compact('project', 'tasks'));
+}
+
 
     /**
      * Show the form for editing the specified resource.
@@ -73,7 +91,7 @@ class ProjectController extends Controller
             'description'=>['nullable','string']
         ]);
         $project->update($validated);
-        return redirect()->route('projects.index')->with('success','success');
+        return redirect()->route('projects.index')->with('success','update project success');
     }
 
     /**
@@ -83,6 +101,6 @@ class ProjectController extends Controller
     {
         $this->authOwner($project);
         $project->delete();
-        return redirect()->route('projects.index')->with('delete success','delete success');
+        return redirect()->route('projects.index')->with('success','delete project success');
     }
 }
