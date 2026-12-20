@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use App\Models\Project;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TaskController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -21,4 +22,14 @@ Route::middleware('auth')->group(function () {
 Route::middleware('auth')->group(function(){
     Route::resource('projects',ProjectController::class);
 });
+
+Route::middleware('auth')->group(function (){
+    Route::resource('projects',ProjectController::class);
+
+    Route::post('/projects/{project}/tasks',[TaskController::class , 'store'])->name('tasks.store');
+    Route::patch('/tasks/{task}/status',[TaskController::class , 'updateStatus'])->name('tasks.updateStatus');
+    Route::put('/tasks/{task}',[TaskController::class,'update'])->name('tasks.update');
+    Route::delete('/tasks/{task}',[TaskController::class,'destroy'])->name('tasks.destroy');
+});
+
 require __DIR__.'/auth.php';

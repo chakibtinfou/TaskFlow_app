@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('project_id')->constrained()->onDelete('cascade');
             $table->text('description')->nullable();
-            $table->enum('status',['todo','in_progresse','done'])->default('todo');
+            $table->enum('status',['todo','in_progress','done'])->default('todo');
             $table->enum('priority',['low','medium','high'])->default('medium');
             $table->date('due_date')->nullable();
             $table->timestamps();
