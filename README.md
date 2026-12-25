@@ -10,6 +10,13 @@ A Trello/Jira-inspired project and task management web application built with **
 - Multi-account task comments (comment/project owners can delete)
 - Dashboard with project/task counters, overdue tasks, and recent tasks
 
+## Preview
+![](./docs/Screenshot5.png)
+![](./docs/Screenshot4.png)
+![](./docs/Screenshot3.png)
+![](./docs/Screenshot1.png)
+![](./docs/Screenshot2.png)
+
 ## Installation
 1. Clone the repository and enter the project folder
 2. `composer install`
